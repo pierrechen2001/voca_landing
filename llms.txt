@@ -1,0 +1,29 @@
+# VOCA — Daily English Vocabulary
+
+> VOCA is an iPhone app that teaches the ~2,000 most useful English words, one word a day. The word list is the NGSL (New General Service List), a research-based list of high-frequency English words that covers about 92% of everyday English. Each word comes with meaning, part of speech, pronunciation and example sentences, and appears on an iOS Home Screen widget so learners pick up vocabulary just by glancing at their phone.
+
+Key facts:
+
+- Platform: iPhone, iOS 17.0 or later. App Store: https://apps.apple.com/app/id6766444034
+- Category: Education — English vocabulary for ESL learners (beginner to advanced)
+- Word list: NGSL, about 2,000 core words, ~92% coverage of everyday English
+- Features: one word a day; example sentences and short dialogues; Basic and Advanced example modes; iOS Home Screen widgets; smart daily reminders; streaks and progress tracking
+- Interface / translation languages: Traditional Chinese, Simplified Chinese, Japanese, Korean, Indonesian, Vietnamese, Thai, Spanish, Portuguese
+- Pricing (USD, VOCA Pro): $0.99 per month, $9.99 per year, or $29.99 one-time lifetime. Free to download; no ads. Subscriptions can be cancelled anytime in iPhone Settings → Apple ID → Subscriptions.
+- No account required; learning progress is stored on the device.
+- Support: superb.taipei@gmail.com
+
+## Pages
+
+- [Home (English)](https://voca.superb-tutor.com/): features, how it works, plans, FAQ
+- [Home (繁體中文)](https://voca.superb-tutor.com/zh-tw/)
+- [Home (简体中文)](https://voca.superb-tutor.com/zh-cn/)
+- [Home (日本語)](https://voca.superb-tutor.com/ja/)
+- [Home (한국어)](https://voca.superb-tutor.com/ko/)
+- [Support](https://voca.superb-tutor.com/support.html): setup, widget, subscription help
+- [Terms of Use](https://voca.superb-tutor.com/terms.html)
+- [Privacy Policy](https://voca.superb-tutor.com/privacy.html)
+
+## Optional
+
+- [Other languages](https://voca.superb-tutor.com/sitemap.xml): Indonesian, Vietnamese, Thai, Spanish and Portuguese versions are listed in the sitemap

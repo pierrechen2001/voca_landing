@@ -97,5 +97,16 @@
     "terms_foot_pages": "Páginas",
     "terms_foot_legal": "Legal",
     "terms_foot_home": "Início"
+  },
+  "en": {
+    "meta_terms_title": "Terms of Use — VOCA",
+    "meta_terms_desc": "VOCA app Terms of Use, subscription terms and the Apple Standard EULA.",
+    "terms_nav_home": "Home",
+    "terms_breadcrumb": "Terms of Use",
+    "terms_h1": "Terms of Use",
+    "terms_subtitle": "Terms of Service",
+    "terms_foot_pages": "Pages",
+    "terms_foot_legal": "Legal",
+    "terms_foot_home": "Home"
   }
 }

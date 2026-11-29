@@ -3,7 +3,7 @@
  * Locale chunks are loaded via i18n-data-*.js (see index / support / legal).
  */
 (function (g) {
-  var L = ["zh-TW", "zh-CN", "ja", "ko", "id", "vi", "th", "es", "pt"];
+  var L = ["en", "zh-TW", "zh-CN", "ja", "ko", "id", "vi", "th", "es", "pt"];
   g.VOCA_LANDING_I18N = {};
   L.forEach(function (l) {
     g.VOCA_LANDING_I18N[l] = {};

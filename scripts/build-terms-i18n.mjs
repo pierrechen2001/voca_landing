@@ -12,7 +12,7 @@ const out = path.join(root, "i18n-data-terms.js");
 const metaPath = path.join(__dirname, "terms", "meta.json");
 const bodiesDir = path.join(__dirname, "terms", "bodies");
 
-const locales = ["zh-TW", "zh-CN", "ja", "ko", "id", "vi", "th", "es", "pt"];
+const locales = ["en", "zh-TW", "zh-CN", "ja", "ko", "id", "vi", "th", "es", "pt"];
 const meta = JSON.parse(fs.readFileSync(metaPath, "utf8"));
 
 /** @type {Record<string, Record<string, string>>} */

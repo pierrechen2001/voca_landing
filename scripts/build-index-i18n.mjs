@@ -1,5 +1,5 @@
 /**
- * 產生 i18n-data-index.js（九語 index 譯文）
+ * 產生 i18n-data-index.js（十語 index 譯文）
  * 執行：node landing_page/scripts/build-index-i18n.mjs
  */
 import fs from "node:fs";
@@ -15,7 +15,7 @@ const PACK_EN = JSON.parse(fs.readFileSync(packEnPath, "utf8"));
 /** @type {Record<string, Record<string, string>>} */
 const PACK = {
   "zh-TW": {
-    meta_index_title: "VOCA — 每天一個單字，輕鬆學英文",
+    meta_index_title: "VOCA 每日英文單字 App｜每天一個單字，背熟 2000 核心單字",
     meta_index_desc:
       "用科學方法學英文。每天一個 NGSL 核心單字，搭配例句和 iOS 桌面小工具，讓你在日常生活中自然累積英語實力。",
     ann_title: "全新上線",
@@ -664,12 +664,14 @@ function deepMerge(base, extra) {
   return { ...base, ...extra };
 }
 
-const locales = ["zh-TW", "zh-CN", "ja", "ko", "id", "vi", "th", "es", "pt"];
+const locales = ["en", "zh-TW", "zh-CN", "ja", "ko", "id", "vi", "th", "es", "pt"];
 const merged = {};
 const tw = PACK["zh-TW"];
 
 for (const loc of locales) {
-  if (loc === "zh-TW") {
+  if (loc === "en") {
+    merged[loc] = { ...PACK_EN };
+  } else if (loc === "zh-TW") {
     merged[loc] = { ...tw };
   } else if (loc === "zh-CN" || loc === "ja" || loc === "ko") {
     merged[loc] = deepMerge(tw, LOCALE_OVERRIDES[loc] || {});

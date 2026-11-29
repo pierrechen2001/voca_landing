@@ -3,10 +3,19 @@
  */
 (function () {
   var STORAGE_KEY = "voca_landing_locale";
-  var SUPPORTED = ["zh-TW", "zh-CN", "ja", "ko", "id", "vi", "th", "es", "pt"];
-  var FALLBACK = "zh-TW";
+  var SUPPORTED = ["en", "zh-TW", "zh-CN", "ja", "ko", "id", "vi", "th", "es", "pt"];
+  var FALLBACK = "zh-TW"; // text fallback for missing keys (source language)
+  var DETECT_FALLBACK = "en"; // unknown browser language → English
+  // Pre-rendered pages (scripts/build-pages.mjs) carry their own locale; the
+  // switcher navigates to the matching URL instead of swapping text in place.
+  var PAGE_LOCALE = document.documentElement.getAttribute("data-page-locale");
+  var HOME_DIRS = {
+    en: "./", "zh-TW": "zh-tw/", "zh-CN": "zh-cn/", ja: "ja/", ko: "ko/",
+    id: "id/", vi: "vi/", th: "th/", es: "es/", pt: "pt/",
+  };
 
   var LABELS = {
+    en: "English",
     "zh-TW": "繁體中文",
     "zh-CN": "简体中文",
     ja: "日本語",
@@ -28,6 +37,7 @@
       if (r.indexOf("hant") !== -1 || r.indexOf("tw") !== -1 || r.indexOf("hk") !== -1) return "zh-TW";
       return "zh-CN";
     }
+    if (r.indexOf("en") === 0) return "en";
     if (r.indexOf("ja") === 0 || r === "jp") return "ja";
     if (r.indexOf("ko") === 0) return "ko";
     if (r.indexOf("id") === 0 || r === "in-id") return "id";
@@ -50,7 +60,7 @@
       var c = canonicalize(list[j]);
       if (c && SUPPORTED.indexOf(c) !== -1) return c;
     }
-    return FALLBACK;
+    return DETECT_FALLBACK;
   }
 
   function getStored() {
@@ -62,6 +72,7 @@
   }
 
   function getLocale() {
+    if (PAGE_LOCALE && SUPPORTED.indexOf(PAGE_LOCALE) !== -1) return PAGE_LOCALE;
     return getStored() || detectFromNavigator();
   }
 
@@ -70,6 +81,18 @@
     try {
       localStorage.setItem(STORAGE_KEY, loc);
     } catch (e) {}
+    if (PAGE_LOCALE) {
+      var alt = document.querySelector('link[rel="alternate"][hreflang="' + loc + '"]');
+      if (alt) {
+        if (loc !== PAGE_LOCALE) {
+          window.location.href = (alt.getAttribute("data-rel") || alt.getAttribute("href")) + window.location.hash;
+        }
+      } else if (loc !== PAGE_LOCALE) {
+        // Single-language page (support / privacy): go to that locale's home page.
+        window.location.href = HOME_DIRS[loc] || "./";
+      }
+      return;
+    }
     apply(loc);
   }
 
@@ -85,6 +108,13 @@
 
   function apply(loc) {
     if (SUPPORTED.indexOf(loc) === -1) loc = FALLBACK;
+
+    if (PAGE_LOCALE) {
+      // Text is already baked into the HTML; only sync the switcher.
+      var sel = document.querySelectorAll(".voca-lang-select");
+      for (var q = 0; q < sel.length; q++) sel[q].value = PAGE_LOCALE;
+      return;
+    }
 
     document.documentElement.setAttribute("lang", loc);
 
@@ -129,7 +159,7 @@
       if (nav.querySelector(".voca-lang-wrap")) continue;
       var wrap = document.createElement("div");
       wrap.className = "voca-lang-wrap";
-      wrap.setAttribute("lang", FALLBACK);
+      wrap.removeAttribute("lang");
       var sel = document.createElement("select");
       sel.className = "voca-lang-select";
       sel.setAttribute("aria-label", "Language");
@@ -138,6 +168,7 @@
         var opt = document.createElement("option");
         opt.value = code;
         opt.textContent = LABELS[code];
+        opt.setAttribute("lang", code);
         sel.appendChild(opt);
       }
       sel.addEventListener("change", function () {
