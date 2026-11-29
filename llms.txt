@@ -1,12 +1,12 @@
 # VOCA — Daily English Vocabulary
 
-> VOCA is an iPhone app that teaches the ~2,000 most useful English words, one word a day. The word list is the NGSL (New General Service List), a research-based list of high-frequency English words that covers about 92% of everyday English. Each word comes with meaning, part of speech, pronunciation and example sentences, and appears on an iOS Home Screen widget so learners pick up vocabulary just by glancing at their phone.
+> VOCA is an iPhone app that teaches the most useful English words, one word a day. Its word list is built on the NGSL (New General Service List), a research-based list of high-frequency English words that covers about 92% of general English text. Each word comes with meaning, part of speech, pronunciation and example sentences, and appears on an iOS Home Screen widget so learners pick up vocabulary just by glancing at their phone.
 
 Key facts:
 
 - Platform: iPhone, iOS 17.0 or later. App Store: https://apps.apple.com/app/id6766444034
 - Category: Education — English vocabulary for ESL learners (beginner to advanced)
-- Word list: NGSL, about 2,000 core words, ~92% coverage of everyday English
+- Word list: built on the NGSL (New General Service List, 2,809 high-frequency words covering ~92% of general English text)
 - Features: one word a day; example sentences and short dialogues; Basic and Advanced example modes; iOS Home Screen widgets; smart daily reminders; streaks and progress tracking
 - Interface / translation languages: Traditional Chinese, Simplified Chinese, Japanese, Korean, Indonesian, Vietnamese, Thai, Spanish, Portuguese
 - Pricing (USD, VOCA Pro): $0.99 per month, $9.99 per year, or $29.99 one-time lifetime. Free to download; no ads. Subscriptions can be cancelled anytime in iPhone Settings → Apple ID → Subscriptions.
@@ -21,9 +21,19 @@ Key facts:
 - [Home (日本語)](https://voca.superb-tutor.com/ja/)
 - [Home (한국어)](https://voca.superb-tutor.com/ko/)
 - [Support](https://voca.superb-tutor.com/support.html): setup, widget, subscription help
+- [Articles](https://voca.superb-tutor.com/blog/): research-backed guides to learning English vocabulary
 - [Terms of Use](https://voca.superb-tutor.com/terms.html)
 - [Privacy Policy](https://voca.superb-tutor.com/privacy.html)
 
+## Articles (research-backed, also available in 9 other languages under /<lang>/blog/)
+
+- [Does learning one English word a day actually work?](https://voca.superb-tutor.com/blog/does-one-word-a-day-work.html): repetition, spacing, retrieval and habit research applied to daily vocabulary
+- [What is the NGSL?](https://voca.superb-tutor.com/blog/what-is-ngsl.html): the New General Service List (2,809 words, ~92% coverage of general English text)
+- [Why a little English every day beats cramming](https://voca.superb-tutor.com/blog/little-english-every-day.html): forgetting curve, spacing effect, habit formation
+- [How to learn English the easy way](https://voca.superb-tutor.com/blog/easy-ways-to-learn-english.html): seven small habits and a 5-minute routine
+- [Best English vocabulary apps compared](https://voca.superb-tutor.com/blog/best-vocabulary-apps.html): Anki, Quizlet, Duolingo, Memrise, Drops, Vocabulary and VOCA
+- [Learn English from your iPhone Home Screen](https://voca.superb-tutor.com/blog/home-screen-widget-learning.html): how vocabulary widgets help
+
 ## Optional
 
-- [Other languages](https://voca.superb-tutor.com/sitemap.xml): Indonesian, Vietnamese, Thai, Spanish and Portuguese versions are listed in the sitemap
+- [All pages and languages](https://voca.superb-tutor.com/sitemap.xml): every page exists in English, 繁體中文, 简体中文, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, Español and Português

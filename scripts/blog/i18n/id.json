@@ -1,0 +1,94 @@
+{
+  "ui": {
+    "nav_blog": "Artikel",
+    "meta_blog_title": "Artikel Belajar Kosakata Bahasa Inggris — VOCA",
+    "meta_blog_desc": "Panduan berbasis riset untuk belajar kosakata bahasa Inggris: apa itu NGSL, kenapa latihan sedikit setiap hari efektif, dan cara mudah belajar bahasa Inggris.",
+    "blog_breadcrumb": "Artikel",
+    "blog_h1": "Belajar bahasa Inggris, sedikit setiap hari",
+    "blog_subtitle": "Panduan berbasis riset untuk menambah kosakata bahasa Inggris dengan cara yang mudah.",
+    "read_more": "Baca artikel →",
+    "related_title": "Baca juga",
+    "published": "Terbit",
+    "min_read": "{n} menit baca",
+    "cta_title": "Jadikan kebiasaan harian bersama VOCA",
+    "cta_text": "Satu kata NGSL berfrekuensi tinggi setiap hari, lengkap dengan contoh, langsung di Layar Utama. Satu menit sehari pun lama-lama jadi bukit.",
+    "cta_button": "Unduh VOCA di App Store",
+    "teaser_label": "Artikel",
+    "teaser_title": "Belajar lebih cerdas, sedikit setiap hari",
+    "all_articles": "Semua artikel →"
+  },
+  "posts": {
+    "does-one-word-a-day-work": {
+      "tag": "Riset",
+      "title": "Belajar Satu Kata Bahasa Inggris Sehari, Efektif Nggak?",
+      "description": "Cukupkah satu kosakata bahasa Inggris sehari? Ini kata riset tentang pengulangan, jeda waktu, dan kebiasaan, plus cara membuatnya berhasil.",
+      "excerpt": "365 kata bernilai tinggi setahun, dan alasan ilmiah kenapa langkah kecil setiap hari mengalahkan kebut semalam.",
+      "keywords": [
+        "satu kata sehari",
+        "belajar kosakata bahasa Inggris",
+        "cara menghafal kosakata bahasa Inggris",
+        "spaced repetition"
+      ]
+    },
+    "what-is-ngsl": {
+      "tag": "Ilmu kosakata",
+      "title": "Apa Itu NGSL? 2.800 Kata yang Mencakup 92% Bahasa Inggris",
+      "description": "Penjelasan New General Service List: siapa penyusunnya, cara dibuat, kenapa sekitar 2.800 kata mencakup 92% teks bahasa Inggris, dan cara mempelajarinya.",
+      "excerpt": "Daftar berbasis riset berisi kata bahasa Inggris paling berguna, dan kenapa mempelajarinya lebih dulu adalah jalan tercepat untuk paham.",
+      "keywords": [
+        "NGSL",
+        "New General Service List",
+        "kosakata bahasa Inggris yang sering dipakai",
+        "kosakata inti bahasa Inggris"
+      ]
+    },
+    "little-english-every-day": {
+      "tag": "Kebiasaan",
+      "title": "Kenapa Belajar Bahasa Inggris Sedikit Tiap Hari Lebih Efektif",
+      "description": "Latihan bahasa Inggris singkat tiap hari lebih efektif daripada sesi panjang seminggu sekali. Kurva lupa, efek jeda, dan riset kebiasaan, dijelaskan simpel.",
+      "excerpt": "Kurva lupa, efek jeda, dan kenapa kebiasaan kecil setiap hari adalah yang paling awet.",
+      "keywords": [
+        "belajar bahasa Inggris setiap hari",
+        "efek jeda",
+        "kurva lupa",
+        "kebiasaan belajar bahasa Inggris"
+      ]
+    },
+    "easy-ways-to-learn-english": {
+      "tag": "Panduan",
+      "title": "Cara Mudah Belajar Bahasa Inggris: 7 Kebiasaan Kecil yang Ampuh",
+      "description": "Tujuh kebiasaan sederhana berbasis riset yang membuat belajar bahasa Inggris lebih mudah, plus rutinitas harian 5 menit yang bisa kamu mulai hari ini.",
+      "excerpt": "Tujuh kebiasaan kecil berbasis riset dan rutinitas harian 5 menit yang benar-benar bisa kamu jalani.",
+      "keywords": [
+        "cara mudah belajar bahasa Inggris",
+        "cara cepat belajar bahasa Inggris",
+        "tips belajar bahasa Inggris",
+        "belajar bahasa Inggris sendiri"
+      ]
+    },
+    "best-vocabulary-apps": {
+      "tag": "Perbandingan",
+      "title": "Aplikasi Belajar Kosakata Bahasa Inggris Terbaik: Perbandingan",
+      "description": "Perbandingan jujur Anki, Quizlet, Duolingo, Memrise, Drops, dan VOCA: metode, pemilihan kata, widget iPhone, usaha harian, harga, dan mana yang cocok.",
+      "excerpt": "Metode, pemilihan kata, widget, usaha harian, dan harga, dibandingkan berdampingan.",
+      "keywords": [
+        "aplikasi belajar bahasa Inggris terbaik",
+        "aplikasi kosakata bahasa Inggris",
+        "Anki vs Quizlet",
+        "widget kosakata iPhone"
+      ]
+    },
+    "home-screen-widget-learning": {
+      "tag": "Tips",
+      "title": "Belajar Bahasa Inggris dari Layar Utama iPhone dengan Widget",
+      "description": "Cara widget kosakata mengubah setiap buka kunci ponsel jadi sesi mengulang singkat, kenapa efektif, dan cara memasangnya di Layar Utama iPhone.",
+      "excerpt": "Ubah setiap buka kunci ponsel menjadi pengulangan kosakata yang singkat dan berjeda.",
+      "keywords": [
+        "widget kosakata",
+        "widget iPhone belajar bahasa Inggris",
+        "widget kata hari ini",
+        "belajar bahasa Inggris lewat HP"
+      ]
+    }
+  }
+}

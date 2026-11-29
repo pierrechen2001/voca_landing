@@ -1,0 +1,94 @@
+{
+  "ui": {
+    "nav_blog": "文章",
+    "meta_blog_title": "英语单词学习文章 — VOCA",
+    "meta_blog_desc": "有研究依据的背英语单词指南：NGSL 是什么、为什么每天练一点最有效，以及怎样轻松学好英语。",
+    "blog_breadcrumb": "文章",
+    "blog_h1": "每天一点点，英语越来越好",
+    "blog_subtitle": "有研究依据，用最轻松的方式积累英语词汇量。",
+    "read_more": "阅读全文 →",
+    "related_title": "延伸阅读",
+    "published": "发布于",
+    "min_read": "阅读约 {n} 分钟",
+    "cta_title": "用 VOCA 养成每天背单词的习惯",
+    "cta_text": "每天一个 NGSL 高频词，附带例句，直接显示在主屏幕上。一天一分钟，积少成多。",
+    "cta_button": "在 App Store 下载 VOCA",
+    "teaser_label": "文章",
+    "teaser_title": "每天一点点，学得更聪明",
+    "all_articles": "全部文章 →"
+  },
+  "posts": {
+    "does-one-word-a-day-work": {
+      "tag": "研究",
+      "title": "一天背一个英语单词，真的有用吗？",
+      "description": "一天背一个单词，英语真的会进步吗？从重复、间隔和习惯研究，看懂背单词的科学与实用方法。",
+      "excerpt": "一年 365 个高价值单词，以及每天小步前进胜过考前突击的科学原因。",
+      "keywords": [
+        "背单词",
+        "一天一个英语单词",
+        "背单词方法",
+        "间隔重复"
+      ]
+    },
+    "what-is-ngsl": {
+      "tag": "词汇科学",
+      "title": "NGSL 是什么？覆盖 92% 英语的 2,800 个单词",
+      "description": "NGSL 新通用词表详解：谁编制的、怎么建立的、为何约 2,800 词能覆盖 92% 的英语，以及该怎么背。",
+      "excerpt": "基于研究的最有用英语单词表，以及为什么先背它们是读懂英语最快的路。",
+      "keywords": [
+        "NGSL",
+        "New General Service List",
+        "高频英语单词",
+        "核心词汇"
+      ]
+    },
+    "little-english-every-day": {
+      "tag": "习惯",
+      "title": "为什么每天学一点英语，胜过考前突击",
+      "description": "每天短时间练英语，胜过每周一次长时间苦学。用简单的话讲清遗忘曲线、间隔效应和习惯研究。",
+      "excerpt": "遗忘曲线、间隔效应，以及为什么小小的每日习惯才能持久。",
+      "keywords": [
+        "每天学英语",
+        "间隔效应",
+        "艾宾浩斯遗忘曲线",
+        "英语学习习惯"
+      ]
+    },
+    "easy-ways-to-learn-english": {
+      "tag": "学习方法",
+      "title": "怎样轻松学英语？7 个真正有效的小习惯",
+      "description": "七个简单、有研究依据的习惯，让学英语和背单词更轻松，外加一套今天就能开始的每日 5 分钟流程。",
+      "excerpt": "七个有研究依据的小习惯，以及一套你真的能坚持的每日 5 分钟流程。",
+      "keywords": [
+        "怎么学英语",
+        "背单词技巧",
+        "英语学习方法",
+        "每日英语练习"
+      ]
+    },
+    "best-vocabulary-apps": {
+      "tag": "对比",
+      "title": "背单词 App 推荐对比：Anki、Quizlet、Duolingo、VOCA 等",
+      "description": "客观对比背英语单词 App：方法、选词、iPhone 小组件、每日投入和价格，看哪款最适合你的目标。",
+      "excerpt": "方法、选词、小组件、每日投入和价格，一次并排对比。",
+      "keywords": [
+        "背单词 App 推荐",
+        "Anki Quizlet 对比",
+        "英语单词 App",
+        "iPhone 背单词小组件"
+      ]
+    },
+    "home-screen-widget-learning": {
+      "tag": "小技巧",
+      "title": "用 iPhone 主屏幕学英语：背单词小组件怎么帮你",
+      "description": "背单词小组件如何把每次解锁手机变成一次快速复习、为什么有效，以及怎样添加到 iPhone 主屏幕。",
+      "excerpt": "把每次解锁手机，变成一次快速、有间隔的单词复习。",
+      "keywords": [
+        "背单词小组件",
+        "iPhone 小组件 学英语",
+        "每日一词 小组件",
+        "用手机学英语"
+      ]
+    }
+  }
+}

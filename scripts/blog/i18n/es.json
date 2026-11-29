@@ -1,0 +1,94 @@
+{
+  "ui": {
+    "nav_blog": "Artículos",
+    "meta_blog_title": "Artículos para aprender vocabulario en inglés — VOCA",
+    "meta_blog_desc": "Guías basadas en investigación para aprender vocabulario en inglés: qué es la NGSL, por qué practicar un poco cada día funciona y cómo aprender inglés fácil.",
+    "blog_breadcrumb": "Artículos",
+    "blog_h1": "Aprende inglés, un poco cada día",
+    "blog_subtitle": "Guías basadas en investigación para ampliar tu vocabulario en inglés de forma fácil.",
+    "read_more": "Leer artículo →",
+    "related_title": "Sigue leyendo",
+    "published": "Publicado",
+    "min_read": "{n} min de lectura",
+    "cta_title": "Conviértelo en un hábito diario con VOCA",
+    "cta_text": "Una palabra de alta frecuencia de la NGSL al día, con ejemplos, directamente en tu pantalla de inicio. Un minuto al día suma.",
+    "cta_button": "Descarga VOCA en la App Store",
+    "teaser_label": "Artículos",
+    "teaser_title": "Aprende mejor, un poco cada día",
+    "all_articles": "Todos los artículos →"
+  },
+  "posts": {
+    "does-one-word-a-day-work": {
+      "tag": "Investigación",
+      "title": "¿Aprender una palabra en inglés al día realmente funciona?",
+      "description": "¿Basta una palabra al día para mejorar tu inglés? Qué dice la investigación sobre repetición, espaciado y hábitos, y cómo hacer que funcione.",
+      "excerpt": "365 palabras valiosas al año, y la ciencia de por qué los pasos pequeños diarios le ganan a estudiar de golpe.",
+      "keywords": [
+        "una palabra en inglés al día",
+        "aprender vocabulario en inglés",
+        "repetición espaciada",
+        "palabra del día en inglés"
+      ]
+    },
+    "what-is-ngsl": {
+      "tag": "Ciencia del vocabulario",
+      "title": "¿Qué es la NGSL? Las 2800 palabras que cubren el 92% del inglés",
+      "description": "La New General Service List explicada: quién la creó, cómo se hizo, por qué unas 2800 palabras cubren el 92% del inglés y cómo aprenderlas.",
+      "excerpt": "La lista basada en investigación de las palabras más útiles del inglés, y por qué aprenderlas primero es el camino más rápido para entender.",
+      "keywords": [
+        "NGSL",
+        "New General Service List",
+        "palabras más usadas en inglés",
+        "vocabulario básico en inglés"
+      ]
+    },
+    "little-english-every-day": {
+      "tag": "Hábitos",
+      "title": "Estudiar inglés todos los días: por qué poco a poco funciona",
+      "description": "Practicar inglés un poco cada día le gana a las sesiones largas semanales. La curva del olvido, el espaciado y los hábitos, explicados fácil.",
+      "excerpt": "La curva del olvido, el efecto de espaciado y por qué los hábitos diarios pequeños son los que duran.",
+      "keywords": [
+        "estudiar inglés todos los días",
+        "efecto de espaciado",
+        "curva del olvido",
+        "hábito de aprender inglés"
+      ]
+    },
+    "easy-ways-to-learn-english": {
+      "tag": "Guía práctica",
+      "title": "Cómo aprender inglés fácil: 7 pequeños hábitos que funcionan",
+      "description": "Siete hábitos sencillos y respaldados por la investigación para aprender inglés más fácil, y una rutina diaria de 5 minutos para empezar hoy.",
+      "excerpt": "Siete pequeños hábitos respaldados por la investigación y una rutina diaria de 5 minutos que sí puedes mantener.",
+      "keywords": [
+        "cómo aprender inglés fácil",
+        "aprender inglés rápido",
+        "consejos para aprender inglés",
+        "rutina diaria de inglés"
+      ]
+    },
+    "best-vocabulary-apps": {
+      "tag": "Comparativa",
+      "title": "Mejores apps de vocabulario en inglés: Anki, Quizlet y más",
+      "description": "Comparativa honesta de apps de vocabulario en inglés: método, selección de palabras, widgets de iPhone, esfuerzo diario y precio.",
+      "excerpt": "Método, selección de palabras, widgets, esfuerzo diario y precio, lado a lado.",
+      "keywords": [
+        "mejor app para aprender vocabulario en inglés",
+        "Anki vs Quizlet",
+        "app de vocabulario en inglés",
+        "widget de vocabulario para iPhone"
+      ]
+    },
+    "home-screen-widget-learning": {
+      "tag": "Consejos",
+      "title": "Aprende inglés desde la pantalla de inicio de tu iPhone",
+      "description": "Cómo un widget de vocabulario convierte cada desbloqueo del celular en un repaso rápido, por qué funciona y cómo agregarlo a tu iPhone.",
+      "excerpt": "Convierte cada desbloqueo del celular en un repaso de vocabulario rápido y espaciado.",
+      "keywords": [
+        "widget de vocabulario",
+        "widget de iPhone para aprender inglés",
+        "widget de palabra del día",
+        "aprender inglés en el celular"
+      ]
+    }
+  }
+}

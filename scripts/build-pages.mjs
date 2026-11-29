@@ -46,7 +46,51 @@ const PAGES = [
   { name: "support", file: "support.html", slug: "support.html", data: ["i18n-data-index.js", "i18n-data-terms.js"], body: true },
   { name: "privacy", file: "privacy.html", slug: "privacy.html", data: ["i18n-data-index.js", "i18n-data-terms.js"], body: true },
 ];
-const PAGE_META = { index: ["weekly", 0.9], terms: ["yearly", 0.3], support: ["monthly", 0.6], privacy: ["yearly", 0.3] };
+const PAGE_META = {
+  index: ["weekly", 0.9], terms: ["yearly", 0.3], support: ["monthly", 0.6], privacy: ["yearly", 0.3],
+  blog: ["weekly", 0.8], article: ["monthly", 0.7],
+};
+for (const p of PAGES) p.template = p.file;
+
+/* ---------- blog ---------- */
+const BLOG_DIR = path.join(__dirname, "blog");
+const ARTICLES = JSON.parse(fs.readFileSync(path.join(BLOG_DIR, "articles.json"), "utf8"));
+const BLOG_I18N = Object.fromEntries(
+  LOCALES.map((l) => {
+    const f = path.join(BLOG_DIR, "i18n", `${l.code}.json`);
+    if (!fs.existsSync(f)) throw new Error(`Missing blog UI strings: ${f}`);
+    return [l.code, JSON.parse(fs.readFileSync(f, "utf8"))];
+  })
+);
+const postBodyFile = (slug, code) => path.join(BLOG_DIR, "posts", slug, `${code}.html`);
+/** Locales in which an article exists (body file + title/description). */
+const postLocales = (slug) =>
+  LOCALES.filter((l) => fs.existsSync(postBodyFile(slug, l.code)) && BLOG_I18N[l.code].posts?.[slug]?.title);
+const postsFor = (loc) => ARTICLES.filter((a) => postLocales(a.slug).includes(loc));
+
+PAGES.push({
+  name: "blog",
+  template: "blog.html",
+  file: "blog/index.html",
+  slug: "blog/",
+  data: ["i18n-data-index.js", "i18n-data-terms.js"],
+});
+for (const a of ARTICLES) {
+  const locs = postLocales(a.slug);
+  if (!locs.length) continue;
+  PAGES.push({
+    name: "article",
+    template: "article.html",
+    file: `blog/${a.slug}.html`,
+    slug: `blog/${a.slug}.html`,
+    data: ["i18n-data-index.js", "i18n-data-terms.js"],
+    article: a,
+    locales: locs,
+  });
+}
+const localesOf = (page) => page.locales || LOCALES;
+const depthOf = (page) => (page.slug.match(/\//g) || []).length;
+const up = (n) => "../".repeat(n);
 
 /* ---------- data ---------- */
 
@@ -62,6 +106,14 @@ const BUNDLES = Object.fromEntries(
 function dictFor(page, code) {
   const d = {};
   for (const f of page.data) Object.assign(d, BUNDLES[f][code] || {});
+  Object.assign(d, BLOG_I18N[code].ui);
+  if (page.article) {
+    const post = BLOG_I18N[code].posts[page.article.slug];
+    d.meta_article_title = `${post.title} — VOCA`;
+    d.meta_article_desc = post.description;
+    d.post = post;
+    d.post_body_html = fs.readFileSync(postBodyFile(page.article.slug, code), "utf8").trim();
+  }
   if (page.body) {
     const pagesDir = path.join(__dirname, "pages");
     const metaFile = path.join(pagesDir, "meta", `${code}.json`);
@@ -87,8 +139,7 @@ const pathFor = (loc, page) => (loc.dir ? `${loc.dir}/` : "") + page.slug;
 const urlFor = (loc, page) => `${SITE}/${pathFor(loc, page)}`;
 function relFor(from, to, page) {
   const target = pathFor(to, page);
-  const prefix = from.dir ? "../" : "";
-  return prefix + target || "./";
+  return up(depthOf(page) + (from.dir ? 1 : 0)) + target || "./";
 }
 
 /** Replace innerHTML of the element that carries attr="key", depth-aware. */
@@ -110,16 +161,23 @@ function replaceInner(html, attr, key, inner) {
 }
 
 /** Rewrite relative asset/page URLs for pages that live in a locale subfolder. */
-function rewriteUrls(html, loc) {
+/**
+ * Template links are written relative to the locale root ("index.html", "terms.html",
+ * "blog/x.html") or the site root for shared assets ("style.css", "assets/…").
+ */
+function rewriteUrls(html, loc, depth) {
   return html.replace(/\b(href|src)="([^"]*)"/g, (all, attr, url) => {
-    if (/^(https?:|mailto:|tel:|data:|#|\/)/i.test(url)) return all;
+    if (/^(https?:|mailto:|tel:|data:|#|\/|\.\.\/)/i.test(url)) return all;
     let u = url;
-    if (u === "index.html") u = "./";
-    else if (u.startsWith("index.html#")) u = "./" + u.slice("index.html".length);
-    const localized =
-      u === "./" || u.startsWith("./#") || /^(terms|support|privacy)\.html(#|$)/.test(u);
-    if (!loc.dir || localized) return `${attr}="${u}"`;
-    return `${attr}="../${u}"`;
+    if (u === "index.html" || u === "./") u = "";
+    else if (u.startsWith("index.html#")) u = u.slice("index.html".length);
+    else if (u.startsWith("./#")) u = u.slice(2);
+    const localized = u === "" || u.startsWith("#") || /^(terms|support|privacy)\.html(#|$)|^blog\//.test(u);
+    if (localized) {
+      const out = up(depth) + u;
+      return `${attr}="${out === "" ? "./" : out.startsWith("#") ? "./" + out : out}"`;
+    }
+    return `${attr}="${up(depth + (loc.dir ? 1 : 0))}${u}"`;
   });
 }
 
@@ -130,7 +188,7 @@ function seoHead(page, loc, d) {
   const desc = d[`meta_${page.name}_desc`];
   const url = urlFor(loc, page);
   const img = `${SITE}/assets/icon-512.png`;
-  const prefix = loc.dir ? "../" : "";
+  const prefix = up(depthOf(page) + (loc.dir ? 1 : 0));
   const lines = [];
 
   if (page.name === "index" && loc === DEFAULT) {
@@ -140,7 +198,7 @@ function seoHead(page, loc, d) {
     `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />`,
     `<link rel="canonical" href="${url}" />`
   );
-  for (const l of LOCALES) {
+  for (const l of localesOf(page)) {
     lines.push(
       `<link rel="alternate" hreflang="${l.code}" href="${urlFor(l, page)}" data-rel="${relFor(loc, l, page)}" />`
     );
@@ -151,7 +209,13 @@ function seoHead(page, loc, d) {
     `<link rel="icon" type="image/png" sizes="192x192" href="${prefix}assets/icon-192.png" />`,
     `<link rel="apple-touch-icon" href="${prefix}apple-touch-icon.png" />`,
     `<meta name="apple-itunes-app" content="app-id=${APP_ID}" />`,
-    `<meta property="og:type" content="website" />`,
+    `<meta property="og:type" content="${page.article ? "article" : "website"}" />`,
+    ...(page.article
+      ? [
+          `<meta property="article:published_time" content="${page.article.date}" />`,
+          `<meta property="article:modified_time" content="${page.article.updated || page.article.date}" />`,
+        ]
+      : []),
     `<meta property="og:site_name" content="VOCA" />`,
     `<meta property="og:title" content="${escAttr(title)}" />`,
     `<meta property="og:description" content="${escAttr(desc)}" />`,
@@ -161,7 +225,7 @@ function seoHead(page, loc, d) {
     `<meta property="og:image:height" content="512" />`,
     `<meta property="og:image:alt" content="VOCA app icon" />`,
     `<meta property="og:locale" content="${loc.og}" />`,
-    ...LOCALES.filter((l) => l !== loc).map(
+    ...localesOf(page).filter((l) => l !== loc).map(
       (l) => `<meta property="og:locale:alternate" content="${l.og}" />`
     ),
     `<meta name="twitter:card" content="summary" />`,
@@ -193,6 +257,7 @@ function jsonLd(page, loc, d, title, desc) {
     publisher: { "@id": `${SITE}/#organization` },
     inLanguage: LOCALES.map((l) => l.code),
   };
+  if (page.name === "blog" || page.name === "article") return blogJsonLd(page, loc, d, title, desc, org, website);
   if (page.name !== "index") {
     const crumb = page.name === "terms" ? d.terms_h1 || title : stripTags(title).replace(/\s+—\s+VOCA$/, "");
     const faq = page.name === "support" ? faqFromHtml(d.page_body_html || "", url, loc) : null;
@@ -285,6 +350,164 @@ function jsonLd(page, loc, d, title, desc) {
   return { "@context": "https://schema.org", "@graph": graph };
 }
 
+function blogJsonLd(page, loc, d, title, desc, org, website) {
+  const url = urlFor(loc, page);
+  const home = PAGES.find((p) => p.name === "index");
+  const blog = PAGES.find((p) => p.name === "blog");
+  const crumbs = [
+    { "@type": "ListItem", position: 1, name: "VOCA", item: urlFor(loc, home) },
+    { "@type": "ListItem", position: 2, name: d.blog_breadcrumb, item: urlFor(loc, blog) },
+  ];
+  const app = { "@type": "MobileApplication", "@id": `${SITE}/#app`, name: "VOCA - Daily Word", operatingSystem: "iOS", applicationCategory: "EducationalApplication", downloadUrl: APP_STORE_URL };
+  if (page.name === "blog") {
+    const posts = postsFor(loc);
+    return {
+      "@context": "https://schema.org",
+      "@graph": [
+        org,
+        website,
+        {
+          "@type": "Blog",
+          "@id": `${url}#blog`,
+          url,
+          name: title,
+          description: desc,
+          inLanguage: loc.code,
+          publisher: { "@id": `${SITE}/#organization` },
+          blogPost: posts.map((a) => ({
+            "@type": "BlogPosting",
+            headline: BLOG_I18N[loc.code].posts[a.slug].title,
+            url: `${SITE}/${loc.dir ? loc.dir + "/" : ""}blog/${a.slug}.html`,
+            datePublished: a.date,
+          })),
+        },
+        { "@type": "BreadcrumbList", itemListElement: crumbs },
+      ],
+    };
+  }
+  const a = page.article;
+  const faq = faqFromHtml(d.post_body_html, url, loc);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      org,
+      website,
+      app,
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        mainEntityOfPage: url,
+        url,
+        headline: d.post.title,
+        description: desc,
+        datePublished: a.date,
+        dateModified: a.updated || a.date,
+        inLanguage: loc.code,
+        image: `${SITE}/assets/icon-512.png`,
+        author: { "@id": `${SITE}/#organization` },
+        publisher: { "@id": `${SITE}/#organization` },
+        isPartOf: { "@id": `${urlFor(loc, blog)}#blog` },
+        mentions: { "@id": `${SITE}/#app` },
+        keywords: (d.post.keywords || []).join(", ") || undefined,
+        wordCount: wordCount(d.post_body_html),
+      },
+      { "@type": "BreadcrumbList", itemListElement: [...crumbs, { "@type": "ListItem", position: 3, name: d.post.title, item: url }] },
+      ...(faq ? [faq] : []),
+    ],
+  };
+}
+
+function wordCount(html) {
+  const text = stripTags(html);
+  const cjk = (text.match(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\u0e00-\u0e7f]/g) || []).length;
+  const words = (text.replace(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\u0e00-\u0e7f]/g, " ").match(/\S+/g) || []).length;
+  return words + Math.round(cjk / 2);
+}
+function readMinutes(html) {
+  return Math.max(2, Math.round(wordCount(html) / 220));
+}
+const fmtDate = (iso, code) =>
+  new Intl.DateTimeFormat(code, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(iso));
+
+function card(a, loc, headingTag) {
+  const p = BLOG_I18N[loc.code].posts[a.slug];
+  const ui = BLOG_I18N[loc.code].ui;
+  return `<a class="blog-card" href="blog/${a.slug}.html">
+        <span class="blog-card-tag">${esc(p.tag || ui.blog_breadcrumb)}</span>
+        <${headingTag}>${esc(p.title)}</${headingTag}>
+        <p>${esc(p.excerpt || p.description)}</p>
+        <span class="blog-card-more">${esc(ui.read_more)}</span>
+      </a>`;
+}
+
+/** Generated <main> content for blog pages. */
+function blogMain(page, loc, d) {
+  const ui = BLOG_I18N[loc.code].ui;
+  if (page.name === "blog") {
+    return `
+<div class="page-header">
+  <div class="breadcrumb"><a href="index.html">VOCA</a> › ${esc(ui.blog_breadcrumb)}</div>
+  <h1>${esc(ui.blog_h1)}</h1>
+  <p class="subtitle">${esc(ui.blog_subtitle)}</p>
+</div>
+<div class="blog-list">
+  <div class="blog-grid">
+      ${postsFor(loc).map((a) => card(a, loc, "h2")).join("\n      ")}
+  </div>
+</div>
+`;
+  }
+  const a = page.article;
+  const related = (a.related || [])
+    .map((s) => ARTICLES.find((x) => x.slug === s))
+    .filter((x) => x && postLocales(x.slug).includes(loc))
+    .slice(0, 3);
+  const meta = `${esc(ui.published)} ${fmtDate(a.date, loc.code)} · ${esc(ui.min_read.replace("{n}", readMinutes(d.post_body_html)))}`;
+  return `
+<div class="page-header">
+  <div class="breadcrumb"><a href="index.html">VOCA</a> › <a href="blog/">${esc(ui.blog_breadcrumb)}</a></div>
+  <h1>${esc(d.post.title)}</h1>
+  <p class="article-meta">${meta}</p>
+</div>
+<article class="prose article">
+${d.post_body_html}
+  <div class="article-cta">
+    <h2>${esc(ui.cta_title)}</h2>
+    <p>${esc(ui.cta_text)}</p>
+    <a class="btn btn-lg" href="${APP_STORE_URL}" target="_blank" rel="noopener">${esc(ui.cta_button)}</a>
+  </div>
+</article>
+${
+  related.length
+    ? `<section class="related" aria-label="${escAttr(ui.related_title)}">
+  <h2>${esc(ui.related_title)}</h2>
+  <div class="blog-grid">
+      ${related.map((r) => card(r, loc, "h3")).join("\n      ")}
+  </div>
+</section>`
+    : ""
+}
+`;
+}
+
+function blogTeaser(loc) {
+  const ui = BLOG_I18N[loc.code].ui;
+  const posts = postsFor(loc).slice(0, 3);
+  if (!posts.length) return "";
+  return `<section class="blog-teaser" id="articles">
+  <div class="container-wide">
+    <div class="text-center" style="margin-bottom: 40px;">
+      <span class="section-label">${esc(ui.teaser_label)}</span>
+      <h2 class="section-title">${esc(ui.teaser_title)}</h2>
+    </div>
+    <div class="blog-grid">
+      ${posts.map((a) => card(a, loc, "h3")).join("\n      ")}
+    </div>
+    <div class="blog-all"><a class="btn btn-outline" href="blog/">${esc(ui.all_articles)}</a></div>
+  </div>
+</section>`;
+}
+
 function faqFromHtml(html, url, loc) {
   const items = [
     ...html.matchAll(/<div class="faq-q">([\s\S]*?)<\/div>\s*<div class="faq-a">([\s\S]*?)<\/div>/g),
@@ -320,7 +543,7 @@ const HASH = Object.fromEntries(
 );
 function versionAssets(html) {
   return html.replace(
-    /\b(href|src)="((?:\.\.\/)?)([\w.-]+\.(?:css|js))(?:\?v=[\w]+)?"/g,
+    /\b(href|src)="((?:\.\.\/)*)([\w.-]+\.(?:css|js))(?:\?v=[\w]+)?"/g,
     (all, attr, pre, file) => (HASH[file] ? `${attr}="${pre}${file}?v=${HASH[file]}"` : all)
   );
 }
@@ -329,7 +552,9 @@ function versionAssets(html) {
 
 function render(page, loc) {
   const d = dictFor(page, loc.code);
-  let html = fs.readFileSync(path.join(root, "src", page.file), "utf8");
+  let html = fs.readFileSync(path.join(root, "src", page.template), "utf8");
+  if (page.name === "blog" || page.name === "article") html = html.replace("<!-- @main -->", blogMain(page, loc, d));
+  html = html.replace("<!-- @blog-teaser -->", blogTeaser(loc));
 
   html = html.replace(/<html\b[^>]*>/i, `<html lang="${loc.code}" data-page-locale="${loc.code}">`);
 
@@ -354,28 +579,30 @@ function render(page, loc) {
   // translations are baked in: drop the data bundles
   html = html.replace(/\s*<script src="i18n-data[^"]*\.js"><\/script>/g, "");
 
-  html = rewriteUrls(html, loc);
+  html = rewriteUrls(html, loc, depthOf(page));
   html = versionAssets(html);
   // SEO block (after URL rewrite: it already uses correct prefixes / absolute URLs)
   html = html.replace("<!-- @seo -->", seoHead(page, loc, d).trimStart());
 
-  const outDir = path.join(root, loc.dir);
-  fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(path.join(outDir, page.file), html, "utf8");
+  const outFile = path.join(root, loc.dir, page.file);
+  fs.mkdirSync(path.dirname(outFile), { recursive: true });
+  fs.writeFileSync(outFile, html, "utf8");
 }
 
-for (const page of PAGES) for (const loc of LOCALES) render(page, loc);
+// clear stale generated articles before writing
+for (const loc of LOCALES) fs.rmSync(path.join(root, loc.dir, "blog"), { recursive: true, force: true });
+for (const page of PAGES) for (const loc of localesOf(page)) render(page, loc);
 
 /* ---------- sitemap ---------- */
 
 const urls = [];
 for (const page of PAGES) {
-  for (const loc of LOCALES) {
-    const alts = LOCALES.map(
+  for (const loc of localesOf(page)) {
+    const alts = localesOf(page).map(
       (l) => `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${urlFor(l, page)}"/>`
     ).concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${urlFor(DEFAULT, page)}"/>`);
     urls.push(
-      `  <url>\n    <loc>${urlFor(loc, page)}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>${
+      `  <url>\n    <loc>${urlFor(loc, page)}</loc>\n    <lastmod>${page.article ? page.article.updated || page.article.date : TODAY}</lastmod>\n    <changefreq>${
         PAGE_META[page.name][0]
       }</changefreq>\n    <priority>${page.name === "index" && loc === DEFAULT ? "1.0" : PAGE_META[page.name][1].toFixed(1)}</priority>\n${alts.join("\n")}\n  </url>`
     );
@@ -390,5 +617,5 @@ fs.writeFileSync(
 );
 
 console.log(
-  `Built ${PAGES.length * LOCALES.length} pages (${LOCALES.map((l) => l.dir || "/").join(", ")}) + sitemap.xml`
+  `Built ${PAGES.reduce((n, p) => n + localesOf(p).length, 0)} pages (${LOCALES.map((l) => l.dir || "/").join(", ")}) + sitemap.xml`
 );

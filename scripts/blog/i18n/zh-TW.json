@@ -1,0 +1,94 @@
+{
+  "ui": {
+    "nav_blog": "文章",
+    "meta_blog_title": "英文單字學習文章 — VOCA",
+    "meta_blog_desc": "以研究為根據的背英文單字指南：NGSL 是什麼、為什麼每天練一點最有效，以及怎麼輕鬆學好英文。",
+    "blog_breadcrumb": "文章",
+    "blog_h1": "每天一點點，英文越來越好",
+    "blog_subtitle": "以研究為根據，用最輕鬆的方式累積英文單字量。",
+    "read_more": "閱讀文章 →",
+    "related_title": "延伸閱讀",
+    "published": "發布於",
+    "min_read": "{n} 分鐘閱讀",
+    "cta_title": "用 VOCA 養成每天背單字的習慣",
+    "cta_text": "每天一個 NGSL 高頻單字，附例句，直接顯示在主畫面上。一天一分鐘，日積月累。",
+    "cta_button": "從 App Store 下載 VOCA",
+    "teaser_label": "文章",
+    "teaser_title": "每天一點點，學得更聰明",
+    "all_articles": "所有文章 →"
+  },
+  "posts": {
+    "does-one-word-a-day-work": {
+      "tag": "研究",
+      "title": "一天背一個英文單字，真的有用嗎？",
+      "description": "一天背一個單字，英文真的會進步嗎？從重複、間隔與習慣研究，看懂背單字的科學與實用做法。",
+      "excerpt": "一年 365 個高價值單字，以及每天小步前進勝過考前狂背的科學原因。",
+      "keywords": [
+        "背單字",
+        "一天一個英文單字",
+        "英文單字 背法",
+        "間隔重複"
+      ]
+    },
+    "what-is-ngsl": {
+      "tag": "單字科學",
+      "title": "NGSL 是什麼？涵蓋 92% 英文的 2,800 個單字",
+      "description": "NGSL 新通用詞彙表完整解說：誰編製的、怎麼建立的、為何約 2,800 字能涵蓋 92% 的英文，以及該怎麼背。",
+      "excerpt": "以研究為基礎的最實用英文單字表，以及為什麼先背它們是看懂英文最快的路。",
+      "keywords": [
+        "NGSL",
+        "New General Service List",
+        "高頻英文單字",
+        "核心單字"
+      ]
+    },
+    "little-english-every-day": {
+      "tag": "習慣",
+      "title": "為什麼每天一點點英文，勝過考前狂背",
+      "description": "每天短時間練英文，勝過每週一次長時間苦讀。用簡單的方式解釋遺忘曲線、間隔效應與習慣研究。",
+      "excerpt": "遺忘曲線、間隔效應，以及為什麼小小的每日習慣才能持久。",
+      "keywords": [
+        "每天學英文",
+        "間隔效應",
+        "遺忘曲線",
+        "英文學習習慣"
+      ]
+    },
+    "easy-ways-to-learn-english": {
+      "tag": "學習方法",
+      "title": "怎麼輕鬆學英文？7 個真的有效的小習慣",
+      "description": "七個簡單、有研究根據的習慣，讓學英文和背單字更輕鬆，再加上今天就能開始的每日 5 分鐘流程。",
+      "excerpt": "七個有研究根據的小習慣，以及一套你真的能持續的每日 5 分鐘流程。",
+      "keywords": [
+        "怎麼學英文",
+        "背英文單字 方法",
+        "英文學習技巧",
+        "每日英文練習"
+      ]
+    },
+    "best-vocabulary-apps": {
+      "tag": "比較",
+      "title": "背單字 App 推薦比較：Anki、Quizlet、Duolingo、VOCA 等",
+      "description": "誠實比較背英文單字 App：方法、選字、iPhone 小工具、每日投入與價格，看哪一款最適合你的目標。",
+      "excerpt": "方法、選字、小工具、每日投入與價格，一次並排比較。",
+      "keywords": [
+        "背單字 App 推薦",
+        "Anki Quizlet 比較",
+        "英文單字 App",
+        "iPhone 背單字 小工具"
+      ]
+    },
+    "home-screen-widget-learning": {
+      "tag": "小技巧",
+      "title": "用 iPhone 主畫面學英文：背單字小工具怎麼幫你",
+      "description": "背單字小工具如何把每次解鎖手機變成快速複習、為什麼有效，以及如何加到 iPhone 主畫面。",
+      "excerpt": "把每次解鎖手機，變成一次快速、有間隔的單字複習。",
+      "keywords": [
+        "背單字小工具",
+        "iPhone 小工具 學英文",
+        "每日一字 小工具",
+        "用手機學英文"
+      ]
+    }
+  }
+}

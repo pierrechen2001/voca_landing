@@ -1,0 +1,94 @@
+{
+  "ui": {
+    "nav_blog": "Articles",
+    "meta_blog_title": "English Vocabulary Learning Articles — VOCA",
+    "meta_blog_desc": "Research-backed guides to learning English vocabulary: what the NGSL is, why a little practice every day works, and how to make learning English easy.",
+    "blog_breadcrumb": "Articles",
+    "blog_h1": "Learn English, a little every day",
+    "blog_subtitle": "Research-backed guides to building English vocabulary the easy way.",
+    "read_more": "Read article →",
+    "related_title": "Keep reading",
+    "published": "Published",
+    "min_read": "{n} min read",
+    "cta_title": "Make it a daily habit with VOCA",
+    "cta_text": "One high-frequency NGSL word a day, with examples, right on your Home Screen. A minute a day adds up.",
+    "cta_button": "Download VOCA on the App Store",
+    "teaser_label": "Articles",
+    "teaser_title": "Learn smarter, a little every day",
+    "all_articles": "All articles →"
+  },
+  "posts": {
+    "does-one-word-a-day-work": {
+      "tag": "Research",
+      "title": "Does Learning One English Word a Day Actually Work?",
+      "description": "Is one word a day enough to improve your English? What research on repetition, spacing and habits says, and how to make it work.",
+      "excerpt": "365 high-value words a year, and the science of why small daily steps beat cramming.",
+      "keywords": [
+        "one word a day",
+        "learn English vocabulary",
+        "spaced repetition",
+        "word of the day"
+      ]
+    },
+    "what-is-ngsl": {
+      "tag": "Vocabulary science",
+      "title": "What Is the NGSL? The 2,800 Words That Cover 92% of English",
+      "description": "The New General Service List explained: who made it, how it was built, why about 2,800 words cover 92% of English text, and how to learn them.",
+      "excerpt": "The research-based list of the most useful English words, and why learning them first is the fastest route to understanding.",
+      "keywords": [
+        "NGSL",
+        "New General Service List",
+        "high-frequency English words",
+        "core vocabulary"
+      ]
+    },
+    "little-english-every-day": {
+      "tag": "Habits",
+      "title": "Why a Little English Every Day Beats Cramming",
+      "description": "Short daily English practice beats long weekly sessions. The forgetting curve, the spacing effect and habit research explained simply.",
+      "excerpt": "The forgetting curve, the spacing effect and why tiny daily habits are the ones that last.",
+      "keywords": [
+        "study English every day",
+        "spacing effect",
+        "forgetting curve",
+        "English learning habit"
+      ]
+    },
+    "easy-ways-to-learn-english": {
+      "tag": "How-to",
+      "title": "How to Learn English the Easy Way: 7 Small Habits That Work",
+      "description": "Seven simple, research-backed habits that make learning English easier, plus a 5-minute daily routine you can start today.",
+      "excerpt": "Seven small, research-backed habits and a 5-minute daily routine you can actually keep.",
+      "keywords": [
+        "easy way to learn English",
+        "learn English fast",
+        "English learning tips",
+        "daily English routine"
+      ]
+    },
+    "best-vocabulary-apps": {
+      "tag": "Comparison",
+      "title": "Best English Vocabulary Apps Compared: Anki, Quizlet, Duolingo, Memrise, Drops and VOCA",
+      "description": "An honest comparison of English vocabulary apps: method, word selection, iPhone widgets, daily effort and pricing, and which one fits your goal.",
+      "excerpt": "Method, word selection, widgets, daily effort and price, side by side.",
+      "keywords": [
+        "best vocabulary app",
+        "Anki vs Quizlet",
+        "English vocabulary app",
+        "vocabulary widget iPhone"
+      ]
+    },
+    "home-screen-widget-learning": {
+      "tag": "Tips",
+      "title": "Learn English From Your iPhone Home Screen: How Vocabulary Widgets Help",
+      "description": "How a vocabulary widget turns every phone unlock into a quick review, why it works, and how to add one to your iPhone Home Screen.",
+      "excerpt": "Turn every phone unlock into a quick, spaced vocabulary review.",
+      "keywords": [
+        "vocabulary widget",
+        "iPhone widget learn English",
+        "word of the day widget",
+        "learn English on phone"
+      ]
+    }
+  }
+}

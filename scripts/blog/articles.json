@@ -1,0 +1,8 @@
+[
+  { "slug": "does-one-word-a-day-work", "date": "2026-11-29", "related": ["what-is-ngsl", "little-english-every-day", "best-vocabulary-apps"] },
+  { "slug": "what-is-ngsl", "date": "2026-11-29", "related": ["does-one-word-a-day-work", "best-vocabulary-apps", "little-english-every-day"] },
+  { "slug": "little-english-every-day", "date": "2026-11-29", "related": ["does-one-word-a-day-work", "easy-ways-to-learn-english", "home-screen-widget-learning"] },
+  { "slug": "easy-ways-to-learn-english", "date": "2026-11-29", "related": ["little-english-every-day", "home-screen-widget-learning", "what-is-ngsl"] },
+  { "slug": "best-vocabulary-apps", "date": "2026-11-29", "related": ["what-is-ngsl", "does-one-word-a-day-work", "home-screen-widget-learning"] },
+  { "slug": "home-screen-widget-learning", "date": "2026-11-29", "related": ["little-english-every-day", "easy-ways-to-learn-english", "best-vocabulary-apps"] }
+]

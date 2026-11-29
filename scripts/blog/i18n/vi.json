@@ -1,0 +1,94 @@
+{
+  "ui": {
+    "nav_blog": "Bài viết",
+    "meta_blog_title": "Bài viết về học từ vựng tiếng Anh — VOCA",
+    "meta_blog_desc": "Hướng dẫn học từ vựng tiếng Anh dựa trên nghiên cứu: NGSL là gì, vì sao luyện tập mỗi ngày một chút lại hiệu quả, và cách học tiếng Anh dễ dàng.",
+    "blog_breadcrumb": "Bài viết",
+    "blog_h1": "Học tiếng Anh, mỗi ngày một chút",
+    "blog_subtitle": "Hướng dẫn dựa trên nghiên cứu giúp bạn tăng vốn từ vựng tiếng Anh một cách dễ dàng.",
+    "read_more": "Đọc bài viết →",
+    "related_title": "Đọc tiếp",
+    "published": "Ngày đăng",
+    "min_read": "{n} phút đọc",
+    "cta_title": "Biến việc học thành thói quen mỗi ngày cùng VOCA",
+    "cta_text": "Mỗi ngày một từ NGSL tần suất cao, kèm câu ví dụ, ngay trên Màn hình chính. Mỗi ngày một phút, tích tiểu thành đại.",
+    "cta_button": "Tải VOCA trên App Store",
+    "teaser_label": "Bài viết",
+    "teaser_title": "Học thông minh hơn, mỗi ngày một chút",
+    "all_articles": "Tất cả bài viết →"
+  },
+  "posts": {
+    "does-one-word-a-day-work": {
+      "tag": "Nghiên cứu",
+      "title": "Mỗi ngày học một từ tiếng Anh có thật sự hiệu quả?",
+      "description": "Mỗi ngày một từ vựng tiếng Anh có đủ không? Nghiên cứu về lặp lại, giãn cách và thói quen nói gì, cùng cách áp dụng hiệu quả.",
+      "excerpt": "365 từ giá trị mỗi năm, và lý do khoa học vì sao những bước nhỏ mỗi ngày hiệu quả hơn học dồn.",
+      "keywords": [
+        "mỗi ngày một từ tiếng Anh",
+        "học từ vựng tiếng Anh",
+        "cách nhớ từ vựng tiếng Anh",
+        "lặp lại ngắt quãng"
+      ]
+    },
+    "what-is-ngsl": {
+      "tag": "Khoa học từ vựng",
+      "title": "NGSL là gì? 2.800 từ chiếm 92% tiếng Anh",
+      "description": "Giải thích New General Service List: ai biên soạn, xây dựng ra sao, vì sao khoảng 2.800 từ chiếm 92% văn bản tiếng Anh, và cách học chúng.",
+      "excerpt": "Danh sách dựa trên nghiên cứu gồm những từ tiếng Anh hữu ích nhất, và vì sao học chúng trước là con đường nhanh nhất để hiểu.",
+      "keywords": [
+        "NGSL",
+        "New General Service List",
+        "từ vựng tiếng Anh thông dụng",
+        "từ vựng tiếng Anh cốt lõi"
+      ]
+    },
+    "little-english-every-day": {
+      "tag": "Thói quen",
+      "title": "Vì sao học tiếng Anh mỗi ngày một chút hiệu quả hơn học dồn",
+      "description": "Luyện tiếng Anh ngắn mỗi ngày hiệu quả hơn học dài mỗi tuần. Đường cong lãng quên, hiệu ứng giãn cách và nghiên cứu về thói quen, giải thích dễ hiểu.",
+      "excerpt": "Đường cong lãng quên, hiệu ứng giãn cách và vì sao những thói quen nhỏ mỗi ngày mới bền lâu.",
+      "keywords": [
+        "học tiếng Anh mỗi ngày",
+        "hiệu ứng giãn cách",
+        "đường cong lãng quên",
+        "thói quen học tiếng Anh"
+      ]
+    },
+    "easy-ways-to-learn-english": {
+      "tag": "Hướng dẫn",
+      "title": "Cách học tiếng Anh dễ dàng: 7 thói quen nhỏ hiệu quả",
+      "description": "Bảy thói quen đơn giản dựa trên nghiên cứu giúp học tiếng Anh dễ hơn, cùng lịch học 5 phút mỗi ngày bạn có thể bắt đầu ngay hôm nay.",
+      "excerpt": "Bảy thói quen nhỏ dựa trên nghiên cứu và lịch học 5 phút mỗi ngày mà bạn thật sự duy trì được.",
+      "keywords": [
+        "cách học tiếng Anh dễ dàng",
+        "học tiếng Anh nhanh",
+        "mẹo học tiếng Anh",
+        "tự học tiếng Anh mỗi ngày"
+      ]
+    },
+    "best-vocabulary-apps": {
+      "tag": "So sánh",
+      "title": "So sánh app học từ vựng tiếng Anh tốt nhất: Anki, Quizlet, VOCA",
+      "description": "So sánh khách quan Anki, Quizlet, Duolingo, Memrise, Drops và VOCA: phương pháp, cách chọn từ, tiện ích iPhone, công sức mỗi ngày, giá và nên chọn app nào.",
+      "excerpt": "Phương pháp, cách chọn từ, tiện ích, công sức mỗi ngày và giá, đặt cạnh nhau.",
+      "keywords": [
+        "app học từ vựng tiếng Anh tốt nhất",
+        "ứng dụng học từ vựng tiếng Anh",
+        "Anki vs Quizlet",
+        "widget từ vựng iPhone"
+      ]
+    },
+    "home-screen-widget-learning": {
+      "tag": "Mẹo",
+      "title": "Học tiếng Anh ngay trên Màn hình chính iPhone với tiện ích",
+      "description": "Tiện ích từ vựng biến mỗi lần mở khóa điện thoại thành một lần ôn nhanh: vì sao hiệu quả và cách thêm vào Màn hình chính iPhone.",
+      "excerpt": "Biến mỗi lần mở khóa điện thoại thành một lần ôn từ vựng ngắn, có giãn cách.",
+      "keywords": [
+        "tiện ích từ vựng",
+        "widget iPhone học tiếng Anh",
+        "từ vựng mỗi ngày",
+        "học tiếng Anh trên điện thoại"
+      ]
+    }
+  }
+}

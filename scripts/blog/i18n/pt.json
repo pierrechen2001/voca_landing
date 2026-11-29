@@ -1,0 +1,94 @@
+{
+  "ui": {
+    "nav_blog": "Artigos",
+    "meta_blog_title": "Artigos para aprender vocabulário em inglês — VOCA",
+    "meta_blog_desc": "Guias baseados em pesquisa para aprender vocabulário em inglês: o que é a NGSL, por que praticar um pouco todo dia funciona e como aprender inglês fácil.",
+    "blog_breadcrumb": "Artigos",
+    "blog_h1": "Aprenda inglês, um pouco todo dia",
+    "blog_subtitle": "Guias baseados em pesquisa para aumentar seu vocabulário em inglês de um jeito fácil.",
+    "read_more": "Ler artigo →",
+    "related_title": "Continue lendo",
+    "published": "Publicado em",
+    "min_read": "{n} min de leitura",
+    "cta_title": "Transforme em hábito diário com o VOCA",
+    "cta_text": "Uma palavra de alta frequência da NGSL por dia, com exemplos, direto na sua Tela de Início. Um minuto por dia faz diferença.",
+    "cta_button": "Baixe o VOCA na App Store",
+    "teaser_label": "Artigos",
+    "teaser_title": "Aprenda melhor, um pouco todo dia",
+    "all_articles": "Todos os artigos →"
+  },
+  "posts": {
+    "does-one-word-a-day-work": {
+      "tag": "Pesquisa",
+      "title": "Aprender uma palavra em inglês por dia funciona mesmo?",
+      "description": "Uma palavra por dia basta para melhorar seu inglês? O que as pesquisas dizem sobre repetição, espaçamento e hábitos, e como fazer funcionar.",
+      "excerpt": "365 palavras valiosas por ano, e a ciência que explica por que pequenos passos diários vencem a decoreba.",
+      "keywords": [
+        "uma palavra em inglês por dia",
+        "aprender vocabulário em inglês",
+        "repetição espaçada",
+        "palavra do dia em inglês"
+      ]
+    },
+    "what-is-ngsl": {
+      "tag": "Ciência do vocabulário",
+      "title": "O que é a NGSL? As 2.800 palavras que cobrem 92% do inglês",
+      "description": "A New General Service List explicada: quem criou, como foi feita, por que cerca de 2.800 palavras cobrem 92% do inglês e como aprendê-las.",
+      "excerpt": "A lista baseada em pesquisa das palavras mais úteis do inglês, e por que aprendê-las primeiro é o caminho mais rápido para entender.",
+      "keywords": [
+        "NGSL",
+        "New General Service List",
+        "palavras mais usadas em inglês",
+        "vocabulário essencial em inglês"
+      ]
+    },
+    "little-english-every-day": {
+      "tag": "Hábitos",
+      "title": "Estudar inglês todo dia: por que um pouco por dia funciona",
+      "description": "Praticar inglês um pouco todo dia vence longas sessões semanais. Curva do esquecimento, efeito de espaçamento e hábitos explicados de forma simples.",
+      "excerpt": "A curva do esquecimento, o efeito de espaçamento e por que pequenos hábitos diários são os que duram.",
+      "keywords": [
+        "estudar inglês todo dia",
+        "efeito de espaçamento",
+        "curva do esquecimento",
+        "hábito de estudar inglês"
+      ]
+    },
+    "easy-ways-to-learn-english": {
+      "tag": "Guia prático",
+      "title": "Como aprender inglês fácil: 7 pequenos hábitos que funcionam",
+      "description": "Sete hábitos simples e baseados em pesquisa que deixam o inglês mais fácil, e uma rotina diária de 5 minutos para começar hoje.",
+      "excerpt": "Sete pequenos hábitos baseados em pesquisa e uma rotina diária de 5 minutos que você consegue manter.",
+      "keywords": [
+        "como aprender inglês fácil",
+        "aprender inglês rápido",
+        "dicas para aprender inglês",
+        "rotina de estudo de inglês"
+      ]
+    },
+    "best-vocabulary-apps": {
+      "tag": "Comparativo",
+      "title": "Melhores apps de vocabulário em inglês: Anki, Quizlet e mais",
+      "description": "Comparativo honesto de apps de vocabulário em inglês: método, seleção de palavras, widgets no iPhone, esforço diário e preço.",
+      "excerpt": "Método, seleção de palavras, widgets, esforço diário e preço, lado a lado.",
+      "keywords": [
+        "melhor app para aprender vocabulário em inglês",
+        "Anki ou Quizlet",
+        "app de vocabulário em inglês",
+        "widget de vocabulário para iPhone"
+      ]
+    },
+    "home-screen-widget-learning": {
+      "tag": "Dicas",
+      "title": "Aprenda inglês pela Tela de Início do iPhone com widgets",
+      "description": "Como um widget de vocabulário transforma cada desbloqueio do celular em uma revisão rápida, por que funciona e como adicioná-lo ao iPhone.",
+      "excerpt": "Transforme cada desbloqueio do celular em uma revisão de vocabulário rápida e espaçada.",
+      "keywords": [
+        "widget de vocabulário",
+        "widget de iPhone para aprender inglês",
+        "widget de palavra do dia",
+        "aprender inglês pelo celular"
+      ]
+    }
+  }
+}
