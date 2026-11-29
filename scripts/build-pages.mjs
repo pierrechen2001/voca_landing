@@ -42,7 +42,11 @@ const DEFAULT = LOCALES[0];
 const PAGES = [
   { name: "index", file: "index.html", slug: "", data: ["i18n-data-index.js"] },
   { name: "terms", file: "terms.html", slug: "terms.html", data: ["i18n-data-index.js", "i18n-data-terms.js"] },
+  // body + meta from scripts/pages/{name}/{locale}.html and scripts/pages/meta/{locale}.json
+  { name: "support", file: "support.html", slug: "support.html", data: ["i18n-data-index.js", "i18n-data-terms.js"], body: true },
+  { name: "privacy", file: "privacy.html", slug: "privacy.html", data: ["i18n-data-index.js", "i18n-data-terms.js"], body: true },
 ];
+const PAGE_META = { index: ["weekly", 0.9], terms: ["yearly", 0.3], support: ["monthly", 0.6], privacy: ["yearly", 0.3] };
 
 /* ---------- data ---------- */
 
@@ -58,6 +62,16 @@ const BUNDLES = Object.fromEntries(
 function dictFor(page, code) {
   const d = {};
   for (const f of page.data) Object.assign(d, BUNDLES[f][code] || {});
+  if (page.body) {
+    const pagesDir = path.join(__dirname, "pages");
+    const metaFile = path.join(pagesDir, "meta", `${code}.json`);
+    const bodyFile = path.join(pagesDir, page.name, `${code}.html`);
+    if (!fs.existsSync(metaFile) || !fs.existsSync(bodyFile)) {
+      throw new Error(`Missing ${page.name} translation for ${code}: ${bodyFile} / ${metaFile}`);
+    }
+    Object.assign(d, JSON.parse(fs.readFileSync(metaFile, "utf8")));
+    d.page_body_html = "\n" + fs.readFileSync(bodyFile, "utf8").trim() + "\n";
+  }
   return d;
 }
 
@@ -102,7 +116,8 @@ function rewriteUrls(html, loc) {
     let u = url;
     if (u === "index.html") u = "./";
     else if (u.startsWith("index.html#")) u = "./" + u.slice("index.html".length);
-    const localized = u === "./" || u.startsWith("./#") || u.startsWith("terms.html");
+    const localized =
+      u === "./" || u.startsWith("./#") || /^(terms|support|privacy)\.html(#|$)/.test(u);
     if (!loc.dir || localized) return `${attr}="${u}"`;
     return `${attr}="../${u}"`;
   });
@@ -111,8 +126,8 @@ function rewriteUrls(html, loc) {
 /* ---------- head blocks ---------- */
 
 function seoHead(page, loc, d) {
-  const title = page.name === "index" ? d.meta_index_title : d.meta_terms_title;
-  const desc = page.name === "index" ? d.meta_index_desc : d.meta_terms_desc;
+  const title = d[`meta_${page.name}_title`];
+  const desc = d[`meta_${page.name}_desc`];
   const url = urlFor(loc, page);
   const img = `${SITE}/assets/icon-512.png`;
   const prefix = loc.dir ? "../" : "";
@@ -178,7 +193,9 @@ function jsonLd(page, loc, d, title, desc) {
     publisher: { "@id": `${SITE}/#organization` },
     inLanguage: LOCALES.map((l) => l.code),
   };
-  if (page.name === "terms") {
+  if (page.name !== "index") {
+    const crumb = page.name === "terms" ? d.terms_h1 || title : stripTags(title).replace(/\s+—\s+VOCA$/, "");
+    const faq = page.name === "support" ? faqFromHtml(d.page_body_html || "", url, loc) : null;
     return {
       "@context": "https://schema.org",
       "@graph": [
@@ -197,9 +214,10 @@ function jsonLd(page, loc, d, title, desc) {
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "VOCA", item: urlFor(loc, PAGES[0]) },
-            { "@type": "ListItem", position: 2, name: d.terms_h1 || title, item: url },
+            { "@type": "ListItem", position: 2, name: crumb, item: url },
           ],
         },
+        ...(faq ? [faq] : []),
       ],
     };
   }
@@ -265,6 +283,17 @@ function jsonLd(page, loc, d, title, desc) {
     });
   }
   return { "@context": "https://schema.org", "@graph": graph };
+}
+
+function faqFromHtml(html, url, loc) {
+  const items = [
+    ...html.matchAll(/<div class="faq-q">([\s\S]*?)<\/div>\s*<div class="faq-a">([\s\S]*?)<\/div>/g),
+  ].map((m) => ({
+    "@type": "Question",
+    name: stripTags(m[1]),
+    acceptedAnswer: { "@type": "Answer", text: stripTags(m[2]) },
+  }));
+  return items.length ? { "@type": "FAQPage", "@id": `${url}#faq`, inLanguage: loc.code, mainEntity: items } : null;
 }
 
 /**
@@ -337,12 +366,6 @@ function render(page, loc) {
 
 for (const page of PAGES) for (const loc of LOCALES) render(page, loc);
 
-// Hand-written single-language pages: version their assets in place.
-for (const f of ["support.html", "privacy.html"]) {
-  const p = path.join(root, f);
-  fs.writeFileSync(p, versionAssets(fs.readFileSync(p, "utf8")), "utf8");
-}
-
 /* ---------- sitemap ---------- */
 
 const urls = [];
@@ -353,17 +376,10 @@ for (const page of PAGES) {
     ).concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${urlFor(DEFAULT, page)}"/>`);
     urls.push(
       `  <url>\n    <loc>${urlFor(loc, page)}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>${
-        page.name === "index" ? "weekly" : "yearly"
-      }</changefreq>\n    <priority>${page.name === "index" ? (loc === DEFAULT ? "1.0" : "0.9") : "0.3"}</priority>\n${alts.join("\n")}\n  </url>`
+        PAGE_META[page.name][0]
+      }</changefreq>\n    <priority>${page.name === "index" && loc === DEFAULT ? "1.0" : PAGE_META[page.name][1].toFixed(1)}</priority>\n${alts.join("\n")}\n  </url>`
     );
   }
-}
-for (const extra of ["support.html", "privacy.html"]) {
-  urls.push(
-    `  <url>\n    <loc>${SITE}/${extra}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${
-      extra === "support.html" ? "0.6" : "0.3"
-    }</priority>\n  </url>`
-  );
 }
 fs.writeFileSync(
   path.join(root, "sitemap.xml"),
