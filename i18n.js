@@ -103,7 +103,7 @@
       return bag[key];
     }
     if (fb && fb[key] != null) return fb[key];
-    return key;
+    return null; // missing: keep the text already in the HTML
   }
 
   function apply(loc) {
@@ -123,7 +123,8 @@
       var el = nodes[i];
       var k = el.getAttribute("data-i18n");
       if (!k) continue;
-      el.textContent = t(loc, k);
+      var tv = t(loc, k);
+      if (tv != null) el.textContent = tv;
     }
 
     var htmlNodes = document.querySelectorAll("[data-i18n-html]");
@@ -131,19 +132,22 @@
       var hel = htmlNodes[h];
       var hk = hel.getAttribute("data-i18n-html");
       if (!hk) continue;
-      hel.innerHTML = t(loc, hk);
+      var hv = t(loc, hk);
+      if (hv != null) hel.innerHTML = hv;
     }
 
     var titleEl = document.querySelector("title");
     if (titleEl) {
       var titleKey = titleEl.getAttribute("data-i18n");
-      if (titleKey) document.title = t(loc, titleKey);
+      var tt = titleKey && t(loc, titleKey);
+      if (tt) document.title = tt;
     }
 
     var metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
       var dk = metaDesc.getAttribute("data-i18n-key");
-      if (dk) metaDesc.setAttribute("content", t(loc, dk));
+      var dv = dk && t(loc, dk);
+      if (dv) metaDesc.setAttribute("content", dv);
     }
 
     var selects = document.querySelectorAll(".voca-lang-select");

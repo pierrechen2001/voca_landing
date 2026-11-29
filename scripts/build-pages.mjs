@@ -278,6 +278,24 @@ function redirectScript() {
   )};var s=null;try{s=localStorage.getItem("voca_landing_locale")}catch(e){}var c=s&&M.hasOwnProperty(s)?s:null;if(!c){var L=(navigator.languages||[navigator.language||""]);for(var i=0;i<L.length&&!c;i++){var r=String(L[i]).toLowerCase();if(r.indexOf("en")===0)c="en";else if(/^zh-(cn|sg|hans)/.test(r))c="zh-CN";else if(r.indexOf("zh")===0)c="zh-TW";else{var b=r.split("-")[0];if(M.hasOwnProperty(b))c=b}}}if(c&&M[c])location.replace(M[c]+location.hash)}catch(e){}})();</script>`;
 }
 
+/* ---------- cache busting ---------- */
+// Cloudflare caches JS/CSS for hours; version every local asset by content hash
+// so new HTML never runs against a stale script.
+import crypto from "node:crypto";
+const VERSIONED = ["style.css", "i18n.js", "common-init.js", "i18n-data.js", "i18n-data-index.js", "i18n-data-terms.js"];
+const HASH = Object.fromEntries(
+  VERSIONED.map((f) => [
+    f,
+    crypto.createHash("sha1").update(fs.readFileSync(path.join(root, f))).digest("hex").slice(0, 8),
+  ])
+);
+function versionAssets(html) {
+  return html.replace(
+    /\b(href|src)="((?:\.\.\/)?)([\w.-]+\.(?:css|js))(?:\?v=[\w]+)?"/g,
+    (all, attr, pre, file) => (HASH[file] ? `${attr}="${pre}${file}?v=${HASH[file]}"` : all)
+  );
+}
+
 /* ---------- build ---------- */
 
 function render(page, loc) {
@@ -308,6 +326,7 @@ function render(page, loc) {
   html = html.replace(/\s*<script src="i18n-data[^"]*\.js"><\/script>/g, "");
 
   html = rewriteUrls(html, loc);
+  html = versionAssets(html);
   // SEO block (after URL rewrite: it already uses correct prefixes / absolute URLs)
   html = html.replace("<!-- @seo -->", seoHead(page, loc, d).trimStart());
 
@@ -317,6 +336,12 @@ function render(page, loc) {
 }
 
 for (const page of PAGES) for (const loc of LOCALES) render(page, loc);
+
+// Hand-written single-language pages: version their assets in place.
+for (const f of ["support.html", "privacy.html"]) {
+  const p = path.join(root, f);
+  fs.writeFileSync(p, versionAssets(fs.readFileSync(p, "utf8")), "utf8");
+}
 
 /* ---------- sitemap ---------- */
 
